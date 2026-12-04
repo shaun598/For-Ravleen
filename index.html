@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ravleen 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:#78344f;background:#fff0f6;overflow-x:hidden}
+.screen{display:none;min-height:100svh;align-items:center;justify-content:center;text-align:center;padding:25px 16px;background:radial-gradient(ellipse at top,#fff,#ffeaf3 75%)}
+.screen.active{display:flex;animation:appear .6s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.content{width:min(100%,650px);position:relative;z-index:2}
+.card{background:#ffffffdd;border:1px solid #ffd0e1;border-radius:30px;padding:28px 20px;box-shadow:0 15px 45px #bd326b20}
+h1,h2{font-family:'Playfair Display',serif;color:#ce3979}
+h1{font-size:clamp(36px,9vw,65px)}
+h2{font-size:clamp(25px,6vw,39px)}
+p{line-height:1.7}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,60px);color:#e45c96}
+.eyebrow{letter-spacing:4px;font-size:11px;color:#bd6084}
+.bigheart{font-size:65px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.btn{border:0;border-radius:40px;padding:14px 24px;margin:7px;background:linear-gradient(135deg,#ff9abb,#df4d87);color:white;font-weight:800;box-shadow:0 6px 18px #e45c963b;cursor:pointer}
+.btn.white{background:white;color:#c73575;border:1px solid pink}
+.btn:active{transform:scale(.95)}
+.answers{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}
+.float{position:fixed;bottom:-40px;pointer-events:none;animation:float 8s linear forwards;z-index:20}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.progress{height:5px;background:#f5d5e1;border-radius:20px;margin:20px auto;max-width:300px}
+.progress span{display:block;height:100%;background:#ed6099;transition:.4s}
+#feedback{min-height:35px;font-weight:bold;color:#c73575}
+
+/* PASSWORD */
+.lock-card{background:linear-gradient(145deg,#fff,#fff0f7);border:2px solid #ffd0e1;border-radius:35px;padding:30px 20px;box-shadow:0 15px 60px #e65d9530}
+.lock-icon{font-size:72px;animation:lockFloat 2s infinite}
+@keyframes lockFloat{50%{transform:translateY(-10px) rotate(8deg)}}
+.lock-title{font-size:43px;margin:10px 0}
+#passDisplay{width:230px;margin:20px auto;padding:14px;border:2px solid #ffc1d8;border-radius:18px;background:white;letter-spacing:9px;font-size:25px;color:#c73575;min-height:57px}
+.keypad{display:grid;grid-template-columns:repeat(3,65px);justify-content:center;gap:11px;margin:20px auto}
+.key{height:58px;width:65px;border:1px solid #ffd0e1;border-radius:18px;background:white;color:#c73575;font-size:23px;font-weight:bold;cursor:pointer}
+.key.action{font-size:14px;background:#ffe1ed}
+#lockMessage{min-height:28px;color:#d33e7a;font-weight:bold}
+.lock-footer{font-size:10px;letter-spacing:4px;color:#c77c9b;margin-top:20px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lock-success{animation:success .8s forwards}
+@keyframes success{to{transform:scale(1.1);opacity:0}}
+#apology { position: relative; overflow: hidden; min-height: 70vh; align-items: center; justify-content: center; text-align: center; }
+.apology-box { position: relative; z-index: 2; padding: 24px; }
+.apology-title { margin: 0 0 24px; font-size: clamp(1.8rem, 6vw, 3.2rem); letter-spacing: 2px; font-weight: 800; }
+.apology-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; position: relative; }
+.apology-hint { margin-top: 16px; min-height: 22px; font-size: 0.95rem; opacity: 0.9; }
+.apology-stickers { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.sticker { position: absolute; font-size: clamp(1.6rem, 4vw, 2.6rem); animation: floatSticker 4.5s ease-in-out infinite; opacity: 0.85; }
+.s1 { top: 14%; left: 12%; animation-delay: 0s; }
+.s2 { top: 20%; right: 14%; animation-delay: 0.8s; }
+.s3 { bottom: 20%; left: 16%; animation-delay: 1.6s; }
+.s4 { bottom: 16%; right: 12%; animation-delay: 2.2s; }
+.s5 { top: 52%; left: 8%; animation-delay: 1.1s; }
+@keyframes floatSticker { 0%, 100% { transform: translateY(0px) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+#tttScreen { min-height: 70vh; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+.ttt-box { max-width: 360px; width: 100%; }
+.ttt-title { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.5rem); }
+.ttt-status { min-height: 28px; margin: 10px 0 18px; font-weight: 700; }
+.ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 270px; margin: 0 auto 18px; }
+.ttt-cell { aspect-ratio: 1 / 1; font-size: 2rem; font-weight: 800; border-radius: 16px; border: 2px solid #ffc1d8; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease; }
+.ttt-cell:hover:not(:disabled) { transform: scale(1.04); }
+.ttt-cell:disabled { cursor: default; }
+/* CAT */
+.cat-scene{height:170px;display:flex;justify-content:center;align-items:center;position:relative;margin:20px auto}
+.cat-bubble{position:absolute;top:0;background:white;border:2px solid pink;border-radius:20px;padding:9px 15px;font-weight:bold;color:#c73575;z-index:5}
+.cat-body{width:100px;height:75px;background:white;border:3px solid #d99aab;border-radius:48%;position:relative;top:30px;animation:bounce .6s infinite alternate}
+@keyframes bounce{to{transform:translateY(-9px)}}
+.cat-head{width:92px;height:82px;position:absolute;top:-44px;left:2px;background:white;border:3px solid #d99aab;border-radius:48%;z-index:2}
+.ear{position:absolute;top:-13px;width:29px;height:34px;background:white;border:3px solid #d99aab;z-index:-1}
+.ear.left{left:2px;transform:rotate(-25deg);border-radius:80% 20%}
+.ear.right{right:2px;transform:rotate(25deg);border-radius:20% 80%}
+.eye{position:absolute;top:31px;width:8px;height:11px;background:#493344;border-radius:50%;animation:blink 4s infinite}
+.eye.left{left:23px}.eye.right{right:23px}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+.nose{position:absolute;top:47px;left:42px;width:9px;height:7px;background:#ed8eae;clip-path:polygon(50% 100%,0 0,100% 0)}
+.mouth{position:absolute;top:51px;left:38px;width:17px;height:10px;border-bottom:2px solid #654456;border-radius:50%}
+.paw{position:absolute;top:38px;width:28px;height:32px;background:white;border:2px solid #d99aab;border-radius:50%;z-index:3}
+.paw.left{left:-17px;animation:wave .4s infinite alternate}
+.paw.right{right:-17px;animation:wave .4s infinite alternate-reverse}
+@keyframes wave{to{transform:translateY(-12px) rotate(20deg)}}
+.cat.happy .cat-body{animation:bounce .25s infinite alternate}
+.cat.cry .cat-head:after{content:"💧";position:absolute;right:-15px;top:40px;font-size:20px}
+.cat.cry .mouth{border:0;border-top:2px solid #654456}
+
+/* MOVIE */
+#movie{background:#100b12;color:white;padding:0}
+#movie .content{height:100svh;width:100%;display:flex;align-items:center;justify-content:center}
+#moviePhoto{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .08s}
+#moviePhoto.visible{opacity:1}
+.movie-shade{position:absolute;inset:0;background:linear-gradient(0deg,#160b2088,transparent 50%);pointer-events:none}
+.movie-caption{position:absolute;bottom:55px;color:white;font-family:'Great Vibes';font-size:48px;text-shadow:0 2px 10px black;z-index:2}
+.movie-count{position:absolute;bottom:15px;color:white;font-size:11px;z-index:3}
+
+/* PHOTOS */
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:25px 0}
+.photo{background:white;padding:8px 8px 20px;box-shadow:0 8px 20px #9c426322;transform:rotate(-2deg)}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo img{width:100%;height:200px;object-fit:cover}
+.photo figcaption{font-family:'Great Vibes';font-size:25px;color:#c72d69}
+@media(min-width:600px){.photo-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* CAKE */
+.cake-stage{position:relative;width:min(100%,340px);height:280px;margin:20px auto}
+.stand{position:absolute;bottom:12px;left:7%;width:86%;height:18px;border-radius:50%;background:#e9b5c7}
+.cake-bottom{position:absolute;bottom:30px;left:12%;width:76%;height:95px;background:linear-gradient(90deg,#e5a0ba,#fff0f5,#d98da9);border-radius:14px}
+.cake-bottom:before{content:"";position:absolute;top:-8px;left:0;right:0;height:22px;background:#fff0f5;border-radius:50%}
+.cake-top{position:absolute;bottom:117px;left:19%;width:62%;height:75px;background:linear-gradient(90deg,#f6b2c9,#fff0f4,#ed9db9);border-radius:12px}
+.cake-top:before{content:"";position:absolute;top:-8px;left:0;right:0;height:20px;background:#fff7fa;border-radius:50%}
+.topper{position:absolute;bottom:178px;left:0;right:0;font-family:'Great Vibes';font-size:25px;color:#bd326b;z-index:3}
+.candles{position:absolute;bottom:180px;left:0;right:0;z-index:5}
+.candle{position:relative;display:inline-block;margin:0 8px;width:11px;height:42px;background:repeating-linear-gradient(45deg,#fff 0 5px,#ff78a8 5px 10px)}
+.flame{position:absolute;top:-21px;left:-3px;font-size:17px;animation:flicker .35s infinite alternate}
+@keyframes flicker{to{transform:scale(.7)}}
+#knife{position:absolute;top:5px;right:2%;font-size:55px;cursor:grab;touch-action:none;z-index:10}
+#cutCake{font-size:54px;margin:8px 0}
+#lastPhoto{width:min(100%,440px);height:350px;object-fit:cover;border:10px solid white;box-shadow:0 12px 35px #9c426333}
+.music{position:fixed;right:12px;bottom:12px;z-index:30;border:0;border-radius:25px;padding:11px 16px;background:white;color:#bd326b;font-weight:bold;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="her.mp3" loop preload="auto"></audio>
+<audio id="movieMusic" src="her.mp3" loop preload="auto"></audio>
+<button class="music" onclick="toggleMusic()">♫ Music</button>
+
+<section class="screen active" id="lock">
+<div class="content lock-card" id="lockCard">
+<div class="lock-icon" id="lockIcon">🔐</div>
+<div class="script">A little secret awaits...</div>
+<h1 class="lock-title">HEY PRINCESS!</h1>
+<h2 style="font-size:23px">This one's only for Ravleen 💗</h2>
+<p>Someone made something special for you.<br>But first... prove you're my princess! 🥺</p>
+<div class="script">♡</div>
+<div id="passDisplay">_______</div>
+<div class="keypad">
+<button class="key" onclick="digit(1)">1</button>
+<button class="key" onclick="digit(2)">2</button>
+<button class="key" onclick="digit(3)">3</button>
+<button class="key" onclick="digit(4)">4</button>
+<button class="key" onclick="digit(5)">5</button>
+<button class="key" onclick="digit(6)">6</button>
+<button class="key" onclick="digit(7)">7</button>
+<button class="key" onclick="digit(8)">8</button>
+<button class="key" onclick="digit(9)">9</button>
+<button class="key action" onclick="clearCode()">CLEAR</button>
+<button class="key" onclick="digit(0)">0</button>
+<button class="key action" onclick="backspace()">⌫</button>
+</div>
+<button class="btn" onclick="unlock()">UNLOCK MY SURPRISE 💌</button>
+<p id="lockMessage"></p>
+<div class="lock-footer">MADE WITH ALL MY LOVE ♡</div>
+</div>
+</section>
+<section class="screen" id="apology">
+  <div class="apology-stickers" aria-hidden="true">
+    <span class="sticker s1">🥺</span>
+    <span class="sticker s2">💕</span>
+    <span class="sticker s3">🍒</span>
+    <span class="sticker s4">✨</span>
+    <span class="sticker s5">🌸</span>
+  </div>
+
+  <div class="apology-box">
+    <h1 class="apology-title">SORRY MY PRINCESSS</h1>
+    <div class="apology-actions">
+      <button type="button" class="btn forgive-btn" onclick="forgiveApology()">
+        I Forgive You 🥺💕
+      </button>
+      <button type="button" class="btn maybe-btn" id="maybeBtn" onclick="handleMaybe()">
+        Hmm Maybe 🍒
+      </button>
+    </div>
+    <p class="apology-hint" id="apologyHint"></p>
+  </div>
+</section>
+<section class="screen" id="tttScreen">
+  <div class="ttt-box">
+    <h1 class="ttt-title">Tic-Tac-Toe</h1>
+    <p>You are <strong>❤️</strong> &bull; Me (O) will never beat you</p>
+    <p class="ttt-status" id="tttStatus">Your turn, princess ❤️</p>
+    <div class="ttt-board" id="tttBoard"></div>
+    <button type="button" class="btn" id="tttResetBtn" onclick="initTTT()">Play Again</button>
+    <button type="button" class="btn" id="tttNextBtn" style="display:none; margin-top:10px;" onclick="show('opening')">Continue 💕</button>
+  </div>
+</section>
+<section class="screen" id="opening">
+<div class="content">
+<div class="bigheart">🎀</div>
+<div class="script">A little surprise for you...</div>
+<h1>AIII OPEN YOUR SURPRISE!</h1>
+<h2>MY BBGGG!! 🥹💗</h2>
+<p>Come here, princessss. I made something<br>with all my love, just for you.</p>
+<button class="btn" onclick="begin()">OPEN MY SURPRISE 💌</button>
+</div>
+</section>
+
+<section class="screen" id="love">
+<div class="content card">
+<div class="bigheart">🥺</div>
+<h1>Do you love me, princess?</h1>
+<div class="answers">
+<button class="btn" onclick="show('quiz')">YESSS I DO ❤️</button>
+<button class="btn white" id="noBtn">NO 😈</button>
+</div>
+<p id="noMessage"></p>
+</div>
+</section>
+
+<section class="screen" id="quiz">
+<div class="content card">
+<div class="script">A little trivia for you, BBG!</div>
+<div class="progress"><span id="progress"></span></div>
+<p class="eyebrow" id="qNumber"></p>
+<h2 id="question"></h2>
+<div class="answers" id="options"></div>
+<p id="feedback"></p>
+<div id="catBox" style="display:none">
+<div class="cat-scene">
+<div class="cat-bubble" id="catWords">YAYYYY!</div>
+<div class="cat happy">
+<div class="cat-body"><div class="cat-head">
+<div class="ear left"></div><div class="ear right"></div>
+<div class="eye left"></div><div class="eye right"></div>
+<div class="nose"></div><div class="mouth"></div>
+</div><div class="paw left"></div><div class="paw right"></div></div>
+</div>
+</div>
+</div>
+<button class="btn" id="nextBtn" style="display:none" onclick="nextQuestion()">NEXT QUESTION ➜</button>
+</div>
+</section>
+
+<section class="screen" id="invitation">
+<div class="content">
+<div class="bigheart">😳</div>
+<div class="script">Waittt... oh nooo!</div>
+<h1>PRINCESSS!</h1>
+<h2>I have something for youuu! 💗</h2>
+<p>Wanna come and see it?</p>
+<button class="btn" onclick="show('sure1')">YESSS, SHOW ME! 🥹</button>
+</div>
+</section>
+
+<section class="screen" id="sure1">
+<div class="content card">
+<div class="script">Hehe, really?</div>
+<h1>Are you sure, BBG?</h1>
+<div class="bigheart">👀</div>
+<button class="btn" onclick="show('sure2')">YES, I'M SURE! 💗</button>
+</div>
+</section>
+
+<section class="screen" id="sure2">
+<div class="content card">
+<div class="script">Last chance...</div>
+<h1>PAKKAAA?? 😭</h1>
+<h2>Promise you won't cry?</h2>
+<button class="btn" onclick="startMovie()">PAKKAAA! SHOW ME! ❤️</button>
+</div>
+</section>
+
+<section class="screen" id="movie">
+<div class="content">
+<img id="moviePhoto" alt="Our memories">
+<div class="movie-shade"></div>
+<div class="movie-caption" id="movieCaption">For my princess...</div>
+<div class="movie-count" id="movieCount"></div>
+</div>
+</section>
+
+<section class="screen" id="featured">
+<div class="content">
+<div class="script">And these three...</div>
+<h1>MY FAVOURITE MEMORIES</h1>
+<div class="photo-grid" id="featuredGrid"></div>
+<button class="btn" onclick="show('memories')">OUR MEMORIES 🥹</button>
+</div>
+</section>
+
+<section class="screen" id="memories">
+<div class="content">
+<div class="bigheart">💞</div>
+<h1>OUR MEMORIES</h1>
+<div style="font-size:35px">📸 🌷 💗 🥹 ♾️</div>
+<div class="script">Every moment is special with you.</div>
+<h2>I LOVE YOU, BBG!!</h2>
+<p>Every smile. Every laugh. Every little moment.<br>I want a million more memories with you.</p>
+<button class="btn" onclick="show('birthday')">REVEAL YOUR BIRTHDAY SURPRISE 🎂</button>
+</div>
+</section>
+
+<section class="screen" id="birthday">
+<div class="content">
+<div class="script">Today is all about you...</div>
+<h1>HAPPY BIRTHDAY!</h1>
+<h2>MY PRINCESS RAVLEEN 💗</h2>
+<p>Make a wish and cut your cake, princess! 🎂</p>
+<div class="cake-stage" id="cakeStage">
+<div class="stand"></div>
+<div class="cake-bottom"></div>
+<div class="cake-top"></div>
+<div class="topper">Happy Birthday!</div>
+<div class="candles">
+<div class="candle"><span class="flame">🔥</span></div>
+<div class="candle"><span class="flame">🔥</span></div>
+<div class="candle"><span class="flame">🔥</span></div>
+</div>
+<div id="knife">🔪</div>
+</div>
+<p id="cakeMessage">DRAG THE KNIFE ACROSS THE CAKE! ✨</p>
+<div id="cutCake" style="display:none">🍰</div>
+<button class="btn" id="blowBtn" style="display:none" onclick="blow()">BLOW YOUR CANDLES 💨</button>
+<div id="hungryCat" style="display:none">
+<div class="cat-scene">
+<div class="cat-bubble" id="hungryWords">HMMM... I'M HUNGRY! 🥺</div>
+<div class="cat cry">
+<div class="cat-body"><div class="cat-head">
+<div class="ear left"></div><div class="ear right"></div>
+<div class="eye left"></div><div class="eye right"></div>
+<div class="nose"></div><div class="mouth"></div>
+</div><div class="paw left"></div><div class="paw right"></div></div>
+</div>
+</div>
+</div>
+<p id="feedHint" style="display:none">FEED YOUR HUNGRY KITTY! 🐱</p>
+<button class="btn" id="feedBtn" style="display:none" onclick="feed()">GIVE KITTY THE CAKE 🍰</button>
+<button class="btn" id="foreverBtn" style="display:none" onclick="show('forever')">ONE LAST QUESTION... 💗</button>
+</div>
+</section>
+
+<section class="screen" id="forever">
+<div class="content card">
+<div class="script">My heart has one question...</div>
+<div class="bigheart">💗</div>
+<h1>Will you be mine forever, princess?</h1>
+<p>Not just today. Not just tomorrow.<br>In every little moment. 🥹</p>
+<div class="answers">
+<button class="btn" onclick="show('last')">YES, FOREVER! ♾️</button>
+<button class="btn white" id="foreverNo">NO 🙈</button>
+</div>
+<p id="foreverTears"></p>
+</div>
+</section>
+
+<section class="screen" id="last">
+<div class="content">
+<div class="script">My favourite person...</div>
+<h1>RAVLEEN ❤️</h1>
+<img id="lastPhoto" src="photos/64.jpg" alt="Our picture together">
+<h2>MY BBGGG ♾️</h2>
+<p>In every lifetime, I would still look for you.<br>Happy Birthday, my love. ❤️</p>
+<div class="script">I love you endlessly.</div>
+</div>
+</section>
+
+<script>
+// PASSWORD
+let entered="";
+const correctPassword="4122011";
+
+function updateDisplay(){
+document.getElementById("passDisplay").textContent=entered.padEnd(7,"_");
+}
+function digit(n){
+startSongFromBeginning();
+if(entered.length>=7)return;
+entered+=n;
+updateDisplay();
+document.getElementById("lockMessage").textContent="";
+if(entered.length===7){
+setTimeout(()=>{
+if(entered===correctPassword)unlock();
+else wrongPassword();
+},250);
+}
+}
+function clearCode(){entered="";updateDisplay();document.getElementById("lockMessage").textContent="";}
+function backspace(){entered=entered.slice(0,-1);updateDisplay();}
+function wrongPassword(){
+const card=document.getElementById("lockCard");
+card.classList.remove("shake");
+void card.offsetWidth;
+card.classList.add("shake");
+document.getElementById("lockIcon").textContent="🥺";
+document.getElementById("lockMessage").textContent="OIII WRONG PASSWORD! TRY AGAIN PRINCESS 💗";
+entered="";
+updateDisplay();
+setTimeout(()=>document.getElementById("lockIcon").textContent="🔐",1000);
+}
+function unlock(){
+startSongFromBeginning();
+if(entered!==correctPassword){wrongPassword();return;}
+document.getElementById("lockMessage").textContent="YAYYYY! WELCOME MY PRINCESS! 💗";
+document.getElementById("lockIcon").textContent="💖";
+document.getElementById("lockCard").classList.add("lock-success");
+confetti();
+setTimeout(()=>show("apology"),900);
+}
+
+// NAVIGATION
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="featured")loadFeatured();
+}
+
+const music=document.getElementById("music");
+const movieMusic=document.getElementById("movieMusic");
+let songStarted=false;
+
+function startSongFromBeginning(){
+if(songStarted)return;
+songStarted=true;
+movieMusic.pause();
+music.currentTime=0;
+music.play().catch(()=>{
+songStarted=false;
+});
+}
+
+function keepSongPlaying(){
+if(!movieMusic.paused){
+movieMusic.pause();
+}
+if(music.paused){
+music.play().catch(()=>{});
+}
+}
+
+function begin(){
+keepSongPlaying();
+show("love");
+}
+
+function toggleMusic(){
+if(!movieMusic.paused){
+movieMusic.pause();
+}
+if(music.paused){
+if(!songStarted){
+startSongFromBeginning();
+}else{
+music.play().catch(()=>{});
+}
+}else{
+music.pause();
+}
+}
+
+// RUNAWAY NO
+const noBtn=document.getElementById("noBtn");
+function escapeNo(e){
+e.preventDefault();
+noBtn.style.transform=`translate(${(Math.random()-.5)*180}px,${(Math.random()-.5)*100}px)`;
+document.getElementById("noMessage").textContent="HOW DARE YOU! YOU'LL BREAK MY POOR HEART! 😭💔";
+}
+noBtn.addEventListener("pointerenter",escapeNo);
+noBtn.addEventListener("pointerdown",escapeNo);
+
+// QUIZ
+const questions=[
+{q:"Who's the luckiest person in the world?",a:["ME! 😎","YOU! ❤️","BOTH OF US 🥹"],c:2,y:"YAYYYY! THAT'S MY GIRL! 💗"},
+{q:"Who's the prettiest girl in the whole world?",a:["RAVLEEN 🌷","CATWOMAN 🐈‍⬛","WONDER WOMAN 🦸‍♀️"],c:0,y:"RAVLEEN IS THE PRETTIEST! 😻"},
+{q:"Who loves you most?",a:["YOUR FAVOURITE GOOD BOI ❤️","DONALD TRUMP 🇺🇸","HITLER 😭"],c:0,y:"YOUR GOOD BOI LOVES YOU! ❤️"},
+{q:"How long are you staying with me?",a:["One day 🥺","One year 💗","FOREVER AND EVER ♾️"],c:2,y:"FOREVER IT IS, PRINCESS! 😻"}
+];
+let qi=0;
+
+function loadQuestion(){
+const q=questions[qi];
+document.getElementById("qNumber").textContent=`QUESTION ${qi+1} OF ${questions.length}`;
+document.getElementById("question").textContent=q.q;
+document.getElementById("progress").style.width=(qi/questions.length*100)+"%";
+document.getElementById("feedback").textContent="";
+document.getElementById("catBox").style.display="none";
+document.getElementById("nextBtn").style.display="none";
+const options=document.getElementById("options");
+options.innerHTML="";
+q.a.forEach((a,i)=>{
+const b=document.createElement("button");
+b.className="btn";
+b.textContent=a;
+b.onclick=()=>answer(i);
+options.appendChild(b);
+});
+}
+function answer(i){
+const q=questions[qi];
+if(i!==q.c){
+let msg="AWWW, THINK AGAIN PRINCESS! 🥺";
+if(qi===2&&i===1)msg="DONALD TRUMP?! SO YOU DON'T LOVE ME? 💔😭";
+if(qi===2&&i===2)msg="HITLER?! WHAT HAVE YOU DONE TO MY HEART?! 💔😭";
+document.getElementById("feedback").textContent=msg;
+return;
+}
+document.getElementById("feedback").textContent=q.y;
+document.getElementById("options").innerHTML="";
+document.getElementById("catWords").textContent=q.y;
+document.getElementById("catBox").style.display="block";
+document.getElementById("nextBtn").style.display="inline-block";
+confetti();
+}
+function nextQuestion(){
+qi++;
+if(qi===questions.length)show("invitation");
+else loadQuestion();
+}
+loadQuestion();
+
+// PHOTO MOVIE
+const TOTAL_PHOTOS=62;
+const PHOTO_INTERVAL=240;
+let movieTimer=null;
+let movieIndex=0;
+
+function photo(n){
+return "photos/"+String(n).padStart(2,"0")+".jpg";
+}
+
+function startMovie(){
+clearTimeout(movieTimer);
+
+// Keep the song playing continuously from where it already is
+keepSongPlaying();
+show("movie");
+
+movieIndex=1;
+
+const img=document.getElementById("moviePhoto");
+const captions=[
+"My beautiful princess...",
+"Every picture, a memory...",
+"My favourite smile...",
+"My BBG forever...",
+"I love you, Ravleen..."
+];
+
+function frame(){
+if(movieIndex>TOTAL_PHOTOS){
+finishMovie();
+return;
+}
+
+img.classList.remove("visible");
+img.src=photo(movieIndex);
+
+img.onload=()=>img.classList.add("visible");
+img.onerror=()=>img.classList.add("visible");
+
+document.getElementById("movieCaption").textContent=
+captions[Math.floor((movieIndex-1)/13)%5];
+
+document.getElementById("movieCount").textContent=
+`A LITTLE PIECE OF US ♡ ${movieIndex}/${TOTAL_PHOTOS}`;
+
+movieIndex++;
+
+movieTimer=setTimeout(frame,PHOTO_INTERVAL);
+}
+
+frame();
+}
+
+function finishMovie(){
+clearTimeout(movieTimer);
+document.getElementById("moviePhoto").classList.remove("visible");
+show("featured");
+}
+
+// FEATURED PHOTOS
+function loadFeatured(){
+const grid=document.getElementById("featuredGrid");
+if(grid.dataset.loaded)return;
+grid.dataset.loaded="yes";
+
+[61,62,63].forEach((n,i)=>{
+const fig=document.createElement("figure");
+fig.className="photo";
+const img=document.createElement("img");
+img.src=photo(n);
+img.alt="Our memory";
+const cap=document.createElement("figcaption");
+cap.textContent=["My princess ♡","Beautiful memories","My BBG 💗"][i];
+fig.append(img,cap);
+grid.appendChild(fig);
+});
+}
+
+// CAKE CUTTING
+let knifeStart=null,cut=false;
+const knife=document.getElementById("knife");
+
+knife.addEventListener("pointerdown",e=>{
+if(cut)return;
+knifeStart={x:e.clientX,y:e.clientY};
+knife.setPointerCapture(e.pointerId);
+});
+
+knife.addEventListener("pointermove",e=>{
+if(!knifeStart||cut)return;
+knife.style.transform=`translate(${e.clientX-knifeStart.x}px,${e.clientY-knifeStart.y}px) rotate(25deg)`;
+});
+
+knife.addEventListener("pointerup",e=>{
+if(!knifeStart||cut)return;
+const dx=e.clientX-knifeStart.x,dy=e.clientY-knifeStart.y;
+knifeStart=null;
+if(Math.abs(dx)>40||Math.abs(dy)>40)cutCake();
+else knife.style.transform="rotate(-35deg)";
+});
+
+function cutCake(){
+if(cut)return;
+cut=true;
+knife.style.display="none";
+document.getElementById("cakeMessage").textContent="YAYYYY! YOU CUT THE CAKE! NOW BLOW YOUR CANDLES! 💗";
+document.getElementById("cutCake").style.display="block";
+document.getElementById("blowBtn").style.display="inline-block";
+confetti();
+}
+
+function blow(){
+document.querySelectorAll(".flame").forEach(x=>x.style.display="none");
+document.getElementById("blowBtn").style.display="none";
+document.getElementById("cakeMessage").textContent="WISH GRANTED, MY PRINCESS! ✨";
+document.getElementById("hungryCat").style.display="block";
+document.getElementById("feedHint").style.display="block";
+document.getElementById("feedBtn").style.display="inline-block";
+}
+
+// FEED CAT
+function feed(){
+document.querySelector("#hungryCat .cat").classList.replace("cry","happy");
+document.getElementById("hungryWords").textContent="NOM NOM NOM! THANK YOU PRINCESS! 😻";
+document.getElementById("feedHint").textContent="KITTY IS SO HAPPY NOW! 💗";
+document.getElementById("feedBtn").style.display="none";
+document.getElementById("foreverBtn").style.display="inline-block";
+confetti();
+}
+
+// FOREVER
+document.getElementById("foreverNo").addEventListener("pointerenter",()=>{
+document.getElementById("foreverTears").textContent="NOOOOO 😭💧💔";
+});
+
+// CONFETTI
+function confetti(){
+for(let i=0;i<30;i++){
+const e=document.createElement("span");
+e.className="float";
+e.textContent=["💗","✨","🌸","💕","🎉"][Math.floor(Math.random()*5)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(18+Math.random()*24)+"px";
+e.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+}
+}
+
+setInterval(()=>{
+const e=document.createElement("span");
+e.className="float";
+e.textContent=["♡","💗","💕","✧","🌸"][Math.floor(Math.random()*5)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize="22px";
+e.style.animationDuration="8s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),9000);
+},900);
+
+let maybeClicks = 0;
+
+function forgiveApology() {
+  const hint = document.getElementById("apologyHint");
+  if (hint) {
+    hint.textContent = "Yayyy!! Thank you my princess 🥺💕";
+  }
+  initTTT();
+  setTimeout(() => {
+    show("tttScreen");
+  }, 600);
+}
+
+function handleMaybe() {
+  maybeClicks += 1;
+  const hint = document.getElementById("apologyHint");
+  const maybeBtn = document.getElementById("maybeBtn");
+
+  const messages = [
+    "Only a maybe?! Please forgive me 🥺🍒",
+    "I'm really sorryyy, don't leave me on maybe 💕",
+    "One more chance for your prince? 🥺✨"
+  ];
+
+  if (hint) {
+    hint.textContent = messages[(maybeClicks - 1) % messages.length];
+  }
+
+  if (maybeBtn) {
+    maybeBtn.style.transform = `translate(${(maybeClicks % 2 === 0 ? 1 : -1) * 14}px, ${(maybeClicks % 3 === 0 ? -8 : 6)}px)`;
+  }
+}
+
+const TTT_HUMAN = "❤️";
+const TTT_BOT = "O";
+const TTT_WINS = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6]
+];
+
+let tttBoard = Array(9).fill("");
+let tttOver = false;
+
+function initTTT() {
+  tttBoard = Array(9).fill("");
+  tttOver = false;
+  const status = document.getElementById("tttStatus");
+  const nextBtn = document.getElementById("tttNextBtn");
+  if (status) status.textContent = "Your turn, princess ❤️";
+  if (nextBtn) nextBtn.style.display = "none";
+  renderTTT();
+}
+
+function renderTTT() {
+  const boardEl = document.getElementById("tttBoard");
+  if (!boardEl) return;
+  boardEl.innerHTML = "";
+  tttBoard.forEach((val, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ttt-cell";
+    btn.textContent = val;
+    btn.disabled = Boolean(val) || tttOver;
+    btn.onclick = () => humanMoveTTT(idx);
+    boardEl.appendChild(btn);
+  });
+}
+
+function checkTTTWinner(b) {
+  for (const [a, c, d] of TTT_WINS) {
+    if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+  }
+  return b.every(Boolean) ? "tie" : null;
+}
+
+function humanMoveTTT(idx) {
+  if (tttOver || tttBoard[idx]) return;
+  tttBoard[idx] = TTT_HUMAN;
+  renderTTT();
+  if (finishTTTIfNeeded()) return;
+
+  setTimeout(() => {
+    botMoveTTT();
+    renderTTT();
+    finishTTTIfNeeded();
+  }, 260);
+}
+
+function botMoveTTT() {
+  const empty = tttBoard.map((v, i) => (v === "" ? i : -1)).filter((i) => i !== -1);
+  if (!empty.length) return;
+
+  const botWinningMoves = empty.filter((i) => {
+    const copy = [...tttBoard];
+    copy[i] = TTT_BOT;
+    return checkTTTWinner(copy) === TTT_BOT;
+  });
+
+  const safeMoves = empty.filter((i) => {
+    const copy = [...tttBoard];
+    copy[i] = TTT_BOT;
+    const humanCanWinNext = copy.some((cell, j) => {
+      if (cell !== "") return false;
+      const next = [...copy];
+      next[j] = TTT_HUMAN;
+      return checkTTTWinner(next) === TTT_HUMAN;
+    });
+    return !humanCanWinNext;
+  });
+
+  const nonWinningSafeMoves = safeMoves.filter((i) => !botWinningMoves.includes(i));
+
+  if (nonWinningSafeMoves.length > 0) {
+    tttBoard[nonWinningSafeMoves[Math.floor(Math.random() * nonWinningSafeMoves.length)]] = TTT_BOT;
+  } else if (safeMoves.length > 0) {
+    tttBoard[safeMoves[0]] = TTT_BOT;
+  } else {
+    tttBoard[botWinningMoves[0] ?? empty[0]] = TTT_BOT;
+  }
+}
+
+function finishTTTIfNeeded() {
+  const result = checkTTTWinner(tttBoard);
+  const status = document.getElementById("tttStatus");
+  const nextBtn = document.getElementById("tttNextBtn");
+  if (!result) return false;
+
+  tttOver = true;
+  renderTTT();
+
+  if (status) {
+    status.textContent = "WE R MEANT TO BE 💕";
+  }
+
+  if (nextBtn) nextBtn.style.display = "inline-block";
+  return true;
+}
+
+initTTT();
+// Stop all music if the page is closed or hidden
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){
+music.pause();
+movieMusic.pause();
+}
+});
+</script>
+
+</body>
+</html>
