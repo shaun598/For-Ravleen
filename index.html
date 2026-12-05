@@ -523,15 +523,16 @@ const TOTAL_PHOTOS=66;
 const PHOTO_INTERVAL=400;
 let movieTimer=null;
 let movieIndex=0;
-
+let movieRunning = false;
 function photo(n){
 const pngPhotos=[65, 66]; // e.g. [51, 52]
 const ext=pngPhotos.includes(n)?".png":".jpg";
 return ""+String(n).padStart(2,"0")+ext;
 }
 function startMovie(){
-clearTimeout(movieTimer);
-
+  if (movieRunning) return;
+  movieRunning = true;
+  clearTimeout(movieTimer);
 // Keep the song playing continuously from where it already is
 keepSongPlaying();
 show("movie");
@@ -575,6 +576,7 @@ frame();
 
 function finishMovie(){
 clearTimeout(movieTimer);
+movieRunning = false;
 document.getElementById("moviePhoto").classList.remove("visible");
 show("featured");
 }
